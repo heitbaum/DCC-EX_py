@@ -166,6 +166,16 @@ class Turnouts:
         self.controller.send_command(f"<T {id}>")
         self.turnouts.pop(id, None)
 
+    def get_turnout(self, id: int) -> Turnout:
+        """Gets a turnout from the command station.
+
+        :param id: The id of the turnout to get.
+        """
+        self.controller.send_command(f"<JT {id}>")
+
+        self.turnouts[id] = Turnout(self, id)
+        return self.turnouts[id]
+
     def refresh_turnouts(self) -> None:
         """Asks the command station to give us information on all defined turnouts.
         """
