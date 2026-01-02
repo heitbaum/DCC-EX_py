@@ -70,6 +70,10 @@ class DCCEX:
                     listener(decodedMsg)
             except socket.timeout:
                 pass
+            except ConnectionResetError:
+                print("DCC ConnectionResetError, reconnecting.")
+                self._client_socket.close()
+                self._init_sockets()
 
     def _init_listener(self) -> None:
         """Internal function to start the listener thread.
